@@ -2,7 +2,7 @@
 published: true
 title: 짝짝짝 오픈....
 date: 2026-09-29 02:10:00 +09:00
-categories: 개발
+categories: [개발, Git Hub]
 tags:
   [
     IT, 
