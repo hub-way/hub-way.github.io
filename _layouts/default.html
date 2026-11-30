@@ -1,192 +1,201 @@
 <!DOCTYPE html>
 <html lang="{{ site.plainwhite.html_lang }}">
-
 <head>
   {%- include head.html -%}
+  <style>
+    /* 왼쪽 사이드바 카테고리 버튼 스타일 */
+    .sidebar-categories {
+      margin-top: 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .sidebar-cat-btn {
+      padding: 4px 10px;
+      border: 1px solid #d0d7de;
+      border-radius: 14px;
+      background: transparent;
+      color: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sidebar-cat-btn:hover {
+      border-color: #888;
+    }
+    .sidebar-cat-btn.active {
+      background-color: #333;
+      color: #fff;
+      border-color: #333;
+      font-weight: 600;
+    }
+    /* 모바일 화면에서 왼쪽 사이드바가 상단에 올 때도 깔끔하게 정렬 */
+    @media screen and (max-width: 768px) {
+      .sidebar-categories {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
-
-{%- if site.plainwhite.condensed_mobile contains page.layout -%}
-{% assign condensed_class = "condensed" %}
-{% else %}
-{% assign condensed_class = "" %}
-{%- endif -%}
-
 <body>
   <main class="container">
     <section class="about">
-      <div class="about-header {{condensed_class}}">
-      <div class="about-title">
-      <a href="{{ "/" | relative_url}}">
-        {% if site.plainwhite.portfolio_image_dark and site.plainwhite.dark_mode %}
-        <img class="light" src="{{site.baseurl }}/{{ site.plainwhite.portfolio_image }}" alt="{{ site.plainwhite.name }}" />
-        <img class="dark" src="{{site.baseurl }}/{{ site.plainwhite.portfolio_image_dark }}" alt="{{ site.plainwhite.name }}" />
-        {% else %}
-        <img src="{{site.baseurl }}/{{ site.plainwhite.portfolio_image }}" alt="{{ site.plainwhite.name }}" />
-        {% endif %}
-      </a>
-      <h2 id="title">
-        <a href="{{ "/" | relative_url }}">{{ site.plainwhite.name }}</a>
-      </h2>
+      <div class="about-header">
+        <div class="about-title">
+          <a href="{{ "/" | relative_url}}">
+            {% if site.plainwhite.portfolio_image_dark and site.plainwhite.dark_mode %}
+              <img class="light" src="{{ "/" | relative_url }}{{ site.plainwhite.portfolio_image }}" alt="{{ site.plainwhite.name }}" />
+              <img class="dark" src="{{ "/" | relative_url }}{{ site.plainwhite.portfolio_image_dark }}" alt="{{ site.plainwhite.name }}" />
+            {% else %}
+              <img src="{{ "/" | relative_url }}{{ site.plainwhite.portfolio_image }}" alt="{{ site.plainwhite.name }}" />
+            {% endif %}
+          </a>
+          <h2 id="title">
+            <a href="{{ "/" | relative_url }}">{{ site.plainwhite.name }}</a>
+          </h2>
+        </div>
+        <p class="tagline">{{ site.plainwhite.tagline }}</p>
       </div>
-      {%- if site.plainwhite.tagline -%}
-      <p class="tagline">{{ site.plainwhite.tagline }}</p>
+
+      <!-- ▼ 왼쪽 그림(프로필) 아래 카테고리 선택 버튼 ▼ -->
+      {%- if site.categories.size > 0 -%}
+      <div class="sidebar-categories" id="sidebar-categories">
+        <button type="button" class="sidebar-cat-btn active" data-category="all">
+          전체 ({{ site.posts.size }})
+        </button>
+        {%- for category in site.categories -%}
+          <button type="button" class="sidebar-cat-btn" data-category="{{ category[0] }}">
+            {{ category[0] }} ({{ category[1].size }})
+          </button>
+        {%- endfor -%}
+      </div>
       {%- endif -%}
-      </div>
+
       {% capture footer %}
-      {%- if site.plainwhite.social_links != '' -%}
-      <ul class="social about-footer {{condensed_class}}">
-        {%- if site.plainwhite.social_links.github -%}
-        <a href="https://github.com/{{ site.plainwhite.social_links.github }}" target="_blank">
-          <li>
-            <i class="icon-github-circled"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.gitlab -%}
-        <a href="https://gitlab.com/{{ site.plainwhite.social_links.gitlab }}" target="_blank">
-          <li>
-            <i class="icon-gitlab"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.linkedIn -%}
-        <a href="https://www.linkedin.com/{{ site.plainwhite.social_links.linkedIn }}" target="_blank">
-          <li>
-            <i class="icon-linkedin-squared"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.twitter -%}
-        <a href="https://twitter.com/{{ site.plainwhite.social_links.twitter }}" target="_blank">
-          <li>
-            <i class="icon-twitter-squared"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.instagram -%}
-        <a href="https://instagram.com/{{ site.plainwhite.social_links.instagram }}" target="_blank">
-          <li>
-            <i class="icon-instagram"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.facebook -%}
-        <a href="https://facebook.com/{{ site.plainwhite.social_links.facebook }}" target="_blank">
-          <li>
-            <i class="icon-facebook-squared"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.youtube -%}
-        <a href="https://youtube.com/{{ site.plainwhite.social_links.youtube }}" target="_blank">
-          <li>
-            <i class="icon-youtube"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.pinterest -%}
-        <a href="https://pinterest.com/{{ site.plainwhite.social_links.pinterest }}" target="_blank">
-          <li>
-            <i class="icon-pinterest-squared"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.dribbble -%}
-        <a href="https://dribbble.com/{{ site.plainwhite.social_links.dribbble }}" target="_blank">
-          <li>
-            <i class="icon-dribbble"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.flickr -%}
-        <a href="https://flickr.com/{{ site.plainwhite.social_links.flickr }}" target="_blank">
-          <li>
-            <i class="icon-flickr"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.telegram -%}
-        <a href=" https://t.me/{{ site.plainwhite.social_links.telegram }}" target="_blank">
-          <li>
-            <i class="icon-telegram"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.soundcloud -%}
-        <a href=" https://soundcloud.com/{{ site.plainwhite.social_links.soundcloud }}" target="_blank">
-          <li>
-            <i class="icon-soundcloud"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.email -%}
-        <a href="mailto:{{ site.plainwhite.social_links.email }}" target="_blank">
-          <li>
-            <i class="icon-mail-alt"></i>
-          </li>
-        </a>
-        {%- endif -%}
-        {%- if site.plainwhite.social_links.stackoverflow -%}
-        <a href="https://stackoverflow.com/users/{{ site.plainwhite.social_links.stackoverflow }}" target="_blank">
-          <li>
-            <i class="icon-stack-overflow"></i>
-          </li>
-        </a>
-        {%- endif -%}
-      </ul>
-      {%- endif -%}
-      {%- if site.plainwhite.navigation -%}
-      <nav class="navigation about-footer {{condensed_class}}">
-        <ul>
-          {% for link in site.plainwhite.navigation %}
-          <li>
-            <a href="{{ link.url }}">{{ link.title }}</a>
-          </li>
-          {% endfor %}
-        </ul>
-      </nav>
-      {%- endif -%}
-      <p class="about-footer {{condensed_class}}">&copy;
-        {{ "now" | date: "%Y" }}</p>
-      {%- if site.plainwhite.dark_mode -%}
-      <div class="about-footer {{condensed_class}}">
-        <p>Dark Mode
-          <i class="icon-moon"></i>
-          <label class="switch">
-            <input type="checkbox" class="dark-mode-toggle">
-            <span class="slider round" onclick="toggleDarkMode()"></span>
-          </label>
-        </p>
-      </div>
-      {%- endif -%}
+        {%- include footer.html -%}
       {% endcapture %}
       {{ footer }}
     </section>
+
     <section class="content">
       {{ content }}
     </section>
-    <footer class="{{condensed_class}}">
-      {{ footer }}
-    </footer>
   </main>
-  {% if site.plainwhite.dark_mode %}
-  <script type="text/javascript" src="{{ "/assets/js/darkmode.js" | relative_url }}"></script>
-  {% endif %}
 
-  {%- if site.plainwhite.analytics_id -%}
-  <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.plainwhite.analytics_id }}"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', '{{ site.plainwhite.analytics_id }}');
+    document.addEventListener("DOMContentLoaded", function () {
+      const catButtons = document.querySelectorAll(".sidebar-cat-btn");
+      const postItems = document.querySelectorAll(".post-item");
+      const inlineTags = document.querySelectorAll(".post-categories li");
+
+      function applyCategoryFilter(selected) {
+        // 버튼 활성화 스타일 변경
+        catButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.getAttribute("data-category") === selected);
+        });
+
+        // 메인 페이지의 글 목록 필터링
+        if (postItems.length > 0) {
+          postItems.forEach((item) => {
+            const cats = item.getAttribute("data-categories").split(",");
+            if (selected === "all" || cats.includes(selected)) {
+              item.style.display = "";
+            } else {
+              item.style.display = "none";
+            }
+          });
+        }
+      }
+
+      // 사이드바 버튼 클릭 시 동작
+      catButtons.forEach((btn) => {
+        btn.addEventListener("click", function () {
+          const selected = this.getAttribute("data-category");
+
+          // 글 상세 페이지 등에서 눌렀을 경우 메인 페이지로 이동하면서 해당 카테고리 자동 선택
+          if (postItems.length === 0) {
+            const homeUrl = "{{ '/' | relative_url }}";
+            window.location.href = selected === "all" ? homeUrl : homeUrl + "?category=" + encodeURIComponent(selected);
+            return;
+          }
+
+          applyCategoryFilter(selected);
+        });
+      });
+
+      // 글 목록 아래의 기존 카테고리 뱃지 클릭 시에도 연동
+      inlineTags.forEach((tag) => {
+        tag.style.cursor = "pointer";
+        tag.addEventListener("click", function () {
+          applyCategoryFilter(this.getAttribute("data-tag"));
+        });
+      });
+
+      // URL 파라미터(?category=...)로 들어왔을 때 자동 필터 적용
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialCat = urlParams.get("category");
+      if (initialCat && postItems.length > 0) {
+        applyCategoryFilter(initialCat);
+      }
+    });
   </script>
-  {%- endif -%}
-
-  {% if site.plainwhite.search %}
-  <script src="{{ "/assets/js/simple-jekyll-search.min.js" | relative_url }}"></script>
-  <script src="{{ "/assets/js/search.js" | relative_url }}"></script>
-  {% endif %}
 </body>
-
 </html>
+2. _layouts/home.html 수정 (오른쪽 글 목록 연동)
+방금 공유해 주신 파일(_layouts/home.html)은 버튼이 왼쪽으로 옮겨갔으므로 오른쪽에는 버튼 없이 깔끔하게 두고, 각 글 항목(<li>)에 class="post-item"과 data-categories 속성만 달아주면 왼쪽 버튼과 바로 연결됩니다.
+
+HTML
+---
+layout: default
+---
+
+{%- if page.title -%}
+  <h1 class="page-heading">{{ page.title }}</h1>
+{%- endif -%}
+
+{{ content }}
+
+{%- if site.posts.size > 0 -%}
+  <ul class="posts">
+    <li class="posts-labelgroup" id="posts-labelgroup">
+      <h1 id="posts-label">posts</h1>
+      {% if site.plainwhite.search %}
+      <div class="search-container">
+        <div class="search-section">
+          <i class="icon-search"></i>
+          <input type="text" name="search" id="searchbar" autocomplete="off" aria-label="search in posts">
+        </div>
+        <div class="search-results" id="search-results" data-placeholder="No Results" style="display: none;"></div>
+      </div>
+      {% endif %}
+    </li>
+
+    {%- for post in site.posts -%}
+      <li class="post-item" data-categories="{{ post.categories | join: ',' }}">
+        {%- assign date_format = site.plainwhite.date_format | default: "%b %-d, %Y" -%}
+        <a class="post-link" href="{{ post.url | relative_url }}">
+          <h2 class="post-title">{{ post.title | escape }}</h2>
+        </a>
+        <div class="post-meta">
+          <div class="post-date">
+            <i class="icon-calendar"></i>
+            {{ post.date | date: date_format }}
+          </div>
+          {%- if post.categories.size > 0-%}
+          <ul class="post-categories">
+            {%- for tag in post.categories -%}
+            <li data-tag="{{ tag }}">{{ tag }}</li>
+            {%- endfor -%}
+          </ul>
+          {%- endif -%}
+        </div>
+        <div class="post">
+          {%- if site.show_excerpts -%}
+            {{ post.excerpt }}
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
