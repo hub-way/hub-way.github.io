@@ -1,6 +1,6 @@
 ---
 published: true
-title: 짝짝짝 오픈....
+title: Git Hub를 이용한 블로그 시작
 date: 2026-09-29 02:10:00 +09:00
 categories: [개발, Git Hub]
 tags:
