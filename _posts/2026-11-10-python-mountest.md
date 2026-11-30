@@ -2,7 +2,7 @@
 layout: post
 title:  "Git hub를 이용하여 까페에 코드 관련 글을 작성하는 법을 연습."
 date:   2026-11-10 22:08:14 +0900
-categories: [개발,Git Hub]
+categories: [개발]
 ---
 몇가지 md 파일의 문법도 살짝 보았다. 
 무엇보다도 지금은 
