@@ -2,7 +2,7 @@
 published: true
 title: Git Hub를 이용한 블로그 시작
 date: 2026-09-29 02:10:00 +09:00
-categories: [개발, Git Hub]
+categories: [개발]
 tags:
   [
     IT, 
