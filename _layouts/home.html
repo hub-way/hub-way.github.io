@@ -23,7 +23,7 @@
 
 {%- for post in site.posts -%}
       <li>
-    
+      <li class="post-item" data-categories="{{ post.categories | join: ',' }}">
 {%- assign date_format = site.plainwhite.date_format | default: "%b %-d, %Y" -%}
 <a class="post-link" href="{{ post.url | relative_url }}">
 <h2 class="post-title">{{ post.title | escape }}</h2>
@@ -37,7 +37,7 @@
 <ul class="post-categories">
 {%- for tag in post.categories -%}
             <li>{{ tag }}</li>
-          
+            <li data-tag="{{ tag }}">{{ tag }}</li>
 {%- endfor -%}
 </ul>
 {%- endif -%}
